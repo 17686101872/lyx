@@ -121,6 +121,15 @@ function logout() {
     <section class="fragrance-types">
       <div class="container">
         <h2 class="section-title">探索香调世界</h2>
+        <!-- 香调分类图 -->
+        <div class="fragrance-wheel-container">
+          <div class="fragrance-wheel">
+            <img src="../assets/perfume_groups.svg" alt="香调分类图" class="fragrance-wheel-img">
+          </div>
+          <p class="wheel-description">上图展示了香水的主要香调分类及其相互关系。从清新的柑橘调到浓郁的东方调，每一种香调都有其独特的性格特点。</p>
+        </div>
+        
+        <!-- 主要香调简介 -->
         <div class="types-grid">
           <div class="type-card floral">
             <h3>花香调</h3>
@@ -415,51 +424,102 @@ function logout() {
 
 /* 香调分类 */
 .fragrance-types {
-  padding: 100px 0;
-  background-color: #f8f9fa;
+  padding: 80px 0;
+  background-color: #f9f9f9;
 }
 
+/* 香调分类图样式 */
+.fragrance-wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.fragrance-wheel {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fragrance-wheel-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.wheel-description {
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+/* 主要香调简介样式 */
 .types-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
+  gap: 20px;
+  margin-top: 40px;
 }
 
 .type-card {
-  padding: 40px;
+  background-color: white;
+  padding: 30px;
   border-radius: 10px;
-  color: white;
-  text-align: center;
-  transition: transform 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .type-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .type-card h3 {
   font-size: 1.5rem;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+  color: #333;
 }
 
 .type-card p {
-  opacity: 0.9;
+  color: #666;
+  line-height: 1.6;
 }
 
-.type-card.floral {
-  background: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 100%);
+.type-card.floral h3 {
+  color: #ff69b4;
 }
 
-.type-card.fruity {
-  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+.type-card.fruity h3 {
+  color: #ffa500;
 }
 
-.type-card.woody {
-  background: linear-gradient(135deg, #795548 0%, #5D4037 100%);
+.type-card.woody h3 {
+  color: #8b4513;
 }
 
-.type-card.oriental {
-  background: linear-gradient(135deg, #E91E63 0%, #9C27B0 100%);
+.type-card.oriental h3 {
+  color: #cd853f;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .fragrance-wheel {
+    padding: 20px;
+  }
+  
+  .wheel-description {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
 }
 
 /* 客户评价 */

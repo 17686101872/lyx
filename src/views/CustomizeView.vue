@@ -65,13 +65,13 @@
             <h3 class="note-section-title">前调</h3>
             <div class="note-buttons">
               <button 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-top'"
                 class="category-toggle"
-                :class="{ active: visibleCategories.value.top[category] }"
+                :class="{ active: visibleCategories.value?.top?.[category] }"
                 :style="{ 
-                  backgroundColor: visibleCategories.value.top[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
-                  color: visibleCategories.value.top[category] ? 'white' : '#666'
+                  backgroundColor: visibleCategories.value?.top?.[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
+                  color: visibleCategories.value?.top?.[category] ? 'white' : '#666'
                 }"
                 @click="toggleCategory(category, 'top')"
               >
@@ -82,15 +82,15 @@
             <!-- 按香型分类显示香料 -->
             <div class="notes-by-category">
               <div 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-top'"
                 class="category-section"
-                v-show="visibleCategories.value.top[category]"
+                v-show="true"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
                   <button
-                    v-for="note in perfumeStore.availableNotes[category]"
+                    v-for="note in (perfumeStore.availableNotes?.[category] || [])"
                     :key="note + '-top-' + category"
                     class="note-button"
                     :class="{ 
@@ -116,13 +116,13 @@
             <h3 class="note-section-title">中调</h3>
             <div class="note-buttons">
               <button 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-middle'"
                 class="category-toggle"
-                :class="{ active: visibleCategories.value.middle[category] }"
+                :class="{ active: visibleCategories.value?.middle?.[category] }"
                 :style="{ 
-                  backgroundColor: visibleCategories.value.middle[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
-                  color: visibleCategories.value.middle[category] ? 'white' : '#666'
+                  backgroundColor: visibleCategories.value?.middle?.[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
+                  color: visibleCategories.value?.middle?.[category] ? 'white' : '#666'
                 }"
                 @click="toggleCategory(category, 'middle')"
               >
@@ -133,15 +133,15 @@
             <!-- 按香型分类显示香料 -->
             <div class="notes-by-category">
               <div 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-middle'"
                 class="category-section"
-                v-show="visibleCategories.value.middle[category]"
+                v-show="true"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
                   <button
-                    v-for="note in perfumeStore.availableNotes[category]"
+                    v-for="note in (perfumeStore.availableNotes?.[category] || [])"
                     :key="note + '-middle-' + category"
                     class="note-button"
                     :class="{ 
@@ -167,13 +167,13 @@
             <h3 class="note-section-title">后调</h3>
             <div class="note-buttons">
               <button 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-base'"
                 class="category-toggle"
-                :class="{ active: visibleCategories.value.base[category] }"
+                :class="{ active: visibleCategories.value?.base?.[category] }"
                 :style="{ 
-                  backgroundColor: visibleCategories.value.base[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
-                  color: visibleCategories.value.base[category] ? 'white' : '#666'
+                  backgroundColor: visibleCategories.value?.base?.[category] ? perfumeStore.noteCategories[category].color : '#e0e0e0',
+                  color: visibleCategories.value?.base?.[category] ? 'white' : '#666'
                 }"
                 @click="toggleCategory(category, 'base')"
               >
@@ -184,15 +184,15 @@
             <!-- 按香型分类显示香料 -->
             <div class="notes-by-category">
               <div 
-                v-for="category in Object.keys(perfumeStore.noteCategories)" 
+                v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-base'"
                 class="category-section"
-                v-show="visibleCategories.value.base[category]"
+                v-show="true"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
                   <button
-                    v-for="note in perfumeStore.availableNotes[category]"
+                    v-for="note in (perfumeStore.availableNotes?.[category] || [])"
                     :key="note + '-base-' + category"
                     class="note-button"
                     :class="{ 
@@ -365,12 +365,23 @@ const noteTypes = [
 // 当前激活的香料类型
 const activeNoteType = ref('all')
 
-// 显示的香调类别
+// 显示的香调类别 - 确保包含top、middle和base三个调
 const visibleCategories = ref({
   top: {},
   middle: {},
   base: {}
 })
+
+// 确保visibleCategories对象结构完整性的辅助函数
+function ensureVisibleCategoriesStructure() {
+  if (!visibleCategories.value) {
+    visibleCategories.value = { top: {}, middle: {}, base: {} }
+  } else {
+    if (!visibleCategories.value.top) visibleCategories.value.top = {}
+    if (!visibleCategories.value.middle) visibleCategories.value.middle = {}
+    if (!visibleCategories.value.base) visibleCategories.value.base = {}
+  }
+}
 
 // 选择香水浓度
 function selectConcentration(concentration) {
@@ -388,11 +399,38 @@ function toggleNote(noteType, note) {
 
 // 切换香调类别显示
 function toggleCategory(category, noteType) {
+  // 确保visibleCategories对象结构完整性
+  ensureVisibleCategoriesStructure()
+  
+  // 确保noteType是有效的（top、middle或base）
+  if (!['top', 'middle', 'base'].includes(noteType)) {
+    console.warn(`Invalid noteType: ${noteType}`)
+    return
+  }
+  
+  // 安全地切换类别显示状态
   visibleCategories.value[noteType][category] = !visibleCategories.value[noteType][category]
 }
 
 // 获取所有可用于某一调的香料
 function getAllNotesForType(noteType) {
+  // 确保visibleCategories对象结构完整性
+  ensureVisibleCategoriesStructure()
+  
+  // 确保noteType是有效的（top、middle或base）
+  if (!['top', 'middle', 'base'].includes(noteType)) {
+    console.warn(`Invalid noteType: ${noteType}`)
+    return []
+  }
+  
+  // 确保noteType对应的对象存在并初始化所有类别为可见
+  const categories = Object.keys(perfumeStore.noteCategories || {})
+  categories.forEach(cat => {
+    if (typeof visibleCategories.value[noteType][cat] === 'undefined') {
+      visibleCategories.value[noteType][cat] = true
+    }
+  })
+  
   // 如果没有筛选条件，显示所有香料
   const hasVisibleFilters = Object.values(visibleCategories.value[noteType]).some(v => v)
   
@@ -488,13 +526,56 @@ function nextStep() {
 
 // 初始化时设置所有香调类别为可见
 onMounted(() => {
+  // 确保visibleCategories对象结构完整性
+  ensureVisibleCategoriesStructure()
+  
   // 初始化所有香调类别为可见
-  const categories = Object.keys(perfumeStore.noteCategories)
+  const categories = Object.keys(perfumeStore.noteCategories || {})
   categories.forEach(category => {
+    // 强制设置所有类别为可见
     visibleCategories.value.top[category] = true
     visibleCategories.value.middle[category] = true
     visibleCategories.value.base[category] = true
   })
+  
+  // 立即执行一次完整的安全检查，确保花香调等类别被正确设置
+  ensureVisibleCategoriesStructure()
+  const freshCategories = Object.keys(perfumeStore.noteCategories || {})
+  freshCategories.forEach(category => {
+    // 明确设置花香调为可见
+    if (category === 'floral') {
+      visibleCategories.value.top[category] = true
+      visibleCategories.value.middle[category] = true
+      visibleCategories.value.base[category] = true
+    }
+    // 确保其他类别也被正确设置
+    if (typeof visibleCategories.value.top[category] === 'undefined') {
+      visibleCategories.value.top[category] = true
+    }
+    if (typeof visibleCategories.value.middle[category] === 'undefined') {
+      visibleCategories.value.middle[category] = true
+    }
+    if (typeof visibleCategories.value.base[category] === 'undefined') {
+      visibleCategories.value.base[category] = true
+    }
+  })
+  
+  // 在组件挂载后再次执行检查，确保状态稳定
+  setTimeout(() => {
+    ensureVisibleCategoriesStructure()
+    const timeoutCategories = Object.keys(perfumeStore.noteCategories || {})
+    timeoutCategories.forEach(category => {
+      if (typeof visibleCategories.value.top[category] === 'undefined') {
+        visibleCategories.value.top[category] = true
+      }
+      if (typeof visibleCategories.value.middle[category] === 'undefined') {
+        visibleCategories.value.middle[category] = true
+      }
+      if (typeof visibleCategories.value.base[category] === 'undefined') {
+        visibleCategories.value.base[category] = true
+      }
+    })
+  }, 100)
   
   // 尝试恢复未完成的定制
   const pendingCustomization = localStorage.getItem('pendingCustomization')
