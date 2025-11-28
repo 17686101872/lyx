@@ -35,7 +35,15 @@
             
             <div class="detail-row">
               <span class="detail-label">瓶型：</span>
-              <span class="detail-value">{{ getBottleStyleName(order.bottleStyle) }}</span>
+              <div class="bottle-preview-container">
+                <img 
+                  :src="getBottleStyleImage(order.bottleStyle)" 
+                  alt="{{ getBottleStyleName(order.bottleStyle) }}" 
+                  width="60" 
+                  height="90" 
+                />
+                <span class="detail-value">{{ getBottleStyleName(order.bottleStyle) }}</span>
+              </div>
             </div>
             
             <div class="detail-row">
@@ -133,7 +141,15 @@
               </div>
               <div class="detail-row">
                 <span class="label">瓶型</span>
-                <span class="value">{{ getBottleStyleName(selectedOrder.bottleStyle) }}</span>
+                <div class="bottle-preview-container">
+                  <img 
+                    :src="getBottleStyleImage(selectedOrder.bottleStyle)" 
+                    alt="{{ getBottleStyleName(selectedOrder.bottleStyle) }}" 
+                    width="70" 
+                    height="105" 
+                  />
+                  <span class="value">{{ getBottleStyleName(selectedOrder.bottleStyle) }}</span>
+                </div>
               </div>
               
               <div class="detail-row notes-section">
@@ -228,6 +244,12 @@ function getConcentrationName(concentrationId) {
 function getBottleStyleName(styleId) {
   const style = perfumeStore.bottleStyles.find(s => s.id === styleId)
   return style ? style.name : ''
+}
+
+// 获取香水瓶样式图片
+function getBottleStyleImage(styleId) {
+  const style = perfumeStore.bottleStyles.find(s => s.id === styleId)
+  return style ? style.image : ''
 }
 
 // 获取贺卡样式名称
@@ -370,6 +392,21 @@ onMounted(() => {
 .detail-value {
   color: #212529;
   flex: 1;
+}
+
+.bottle-preview-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.bottle-preview-container img {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: white;
+  padding: 5px;
+  object-fit: contain;
 }
 
 .notes-preview {
@@ -520,6 +557,21 @@ onMounted(() => {
 
 .modal-body {
   padding: 20px;
+}
+
+.modal-body .bottle-preview-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.modal-body .bottle-preview-container img {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: white;
+  padding: 5px;
+  object-fit: contain;
 }
 
 .order-detail-section {

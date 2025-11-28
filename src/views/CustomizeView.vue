@@ -244,12 +244,8 @@
             @click="perfumeStore.setBottleStyle(style.id)"
           >
             <div class="bottle-preview">
-              <!-- 这里使用SVG图标模拟香水瓶 -->
-              <svg width="100" height="150" viewBox="0 0 100 150">
-                <rect x="30" y="50" width="40" height="80" rx="2" fill="#f0f0f0" stroke="#ccc" stroke-width="2" />
-                <circle cx="50" cy="45" r="15" fill="#e0e0e0" stroke="#ccc" stroke-width="2" />
-                <rect x="45" y="130" width="10" height="10" rx="1" fill="#ccc" />
-              </svg>
+              <!-- 使用导入的SVG图片展示不同的香水瓶样式 -->
+              <img :src="style.image" alt="{{ style.name }}" width="100" height="150" />
             </div>
             <div class="bottle-name">{{ style.name }}</div>
           </div>

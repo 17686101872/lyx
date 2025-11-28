@@ -47,7 +47,16 @@
           
           <div class="detail-item">
             <span class="detail-label">瓶型：</span>
-            <span class="detail-value">{{ getBottleStyleName }}</span>
+            <div class="bottle-preview-container">
+              <img 
+                :src="getBottleStyleImage" 
+                alt="{{ getBottleStyleName }}" 
+                width="80" 
+                height="120" 
+                v-if="getBottleStyleImage"
+              />
+              <span class="detail-value">{{ getBottleStyleName }}</span>
+            </div>
           </div>
           
           <div class="detail-item" v-if="perfumeStore.greetingCard.need">
@@ -158,6 +167,12 @@ const getBottleStyleName = computed(() => {
   return style ? style.name : ''
 })
 
+// 获取香水瓶样式图片
+const getBottleStyleImage = computed(() => {
+  const style = perfumeStore.bottleStyles.find(s => s.id === perfumeStore.bottleStyle)
+  return style ? style.image : null
+})
+
 // 获取贺卡样式名称
 const getCardStyleName = computed(() => {
   const style = perfumeStore.cardStyles.find(s => s.id === perfumeStore.greetingCard.style)
@@ -226,6 +241,19 @@ function handleCheckout() {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.bottle-preview-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.bottle-preview-container img {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: white;
+  padding: 5px;
 }
 
 .detail-label {
