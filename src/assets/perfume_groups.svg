@@ -26,68 +26,47 @@
   
   <!-- 皮革调 -->
   <path d="M400,400 L400,680 A300,300 0 0,1 240,570 Z" fill="#9d7e5d"/>
-  <image x="320" y="580" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%239d7e5d'/%3E%3Cpath d="M20,30 Q50,10 80,30 Q90,60 80,90 Q50,70 20,90 Q10,60 20,30 Z" fill="%237d5a38" stroke="%235c3e23" stroke-width="2"/>
-  <path d="M25,40 L75,40" stroke="%235c3e23" stroke-width="2"/>
-  <path d="M25,80 L75,80" stroke="%235c3e23" stroke-width="2"/>
-  </svg>"/>
+  <image x="320" y="580" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%239d7e5d'/%3E%3Cpath d='M20,30 Q50,10 80,30 Q90,60 80,90 Q50,70 20,90 Q10,60 20,30 Z' fill='%237d5a38' stroke='%235c3e23' stroke-width='2'/%3E%3Cpath d='M25,40 L75,40' stroke='%235c3e23' stroke-width='2'/%3E%3Cpath d='M25,80 L75,80' stroke='%235c3e23' stroke-width='2'/%3E%3C/svg%3E"/>
   <text x="260" y="560" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#fff">皮革调</text>
   
   <!-- 西普调 -->
   <path d="M400,400 L240,570 A300,300 0 0,1 190,400 Z" fill="#7caa76"/>
-  <image x="220" y="450" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%237caa76'/%3E%3Cpath d="M50,20 C70,30 85,55 85,80 C70,70 30,70 15,80 C15,55 30,30 50,20 Z" fill="%235c8b56"/>
-  <path d="M50,20 C30,30 15,55 15,80 C30,70 70,70 85,80 C85,55 70,30 50,20 Z" fill="%233d6938" opacity="0.5"/>
-  </svg>"/>
+  <image x="220" y="450" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%237caa76'/%3E%3Cpath d='M50,20 C70,30 85,55 85,80 C70,70 30,70 15,80 C15,55 30,30 50,20 Z' fill='%235c8b56'/%3E%3Cpath d='M50,20 C30,30 15,55 15,80 C30,70 70,70 85,80 C85,55 70,30 50,20 Z' fill='%233d6938' opacity='0.5'/%3E%3C/svg%3E"/>
   <text x="200" y="430" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#fff">西普调</text>
   
   <!-- 馥奇调 -->
   <path d="M400,400 L190,400 A300,300 0 0,1 240,230 Z" fill="#82b184"/>
-  <image x="220" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2382b184'/%3E%3Cpath d="M30,80 Q50,30 70,80" fill="none" stroke="%235c8b56" stroke-width="5"/>
-  <path d="M20,70 Q40,20 60,70" fill="none" stroke="%235c8b56" stroke-width="5"/>
-  <path d="M40,90 Q60,40 80,90" fill="none" stroke="%235c8b56" stroke-width="5"/>
-  </svg>"/>
+  <image x="220" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2382b184'/%3E%3Cpath d='M30,80 Q50,30 70,80' fill='none' stroke='%235c8b56' stroke-width='5'/%3E%3Cpath d='M20,70 Q40,20 60,70' fill='none' stroke='%235c8b56' stroke-width='5'/%3E%3Cpath d='M40,90 Q60,40 80,90' fill='none' stroke='%235c8b56' stroke-width='5'/%3E%3C/svg%3E"/>
   <text x="200" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">馥奇调</text>
   
   <!-- 芳香调 -->
   <path d="M400,400 L240,230 A300,300 0 0,1 400,120 Z" fill="#6cc368"/>
-  <image x="320" y="150" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%236cc368'/%3E%3Cpath d="M50,30 C60,10 70,40 90,35 C70,45 75,70 50,60 C25,70 30,45 10,35 C30,40 40,10 50,30 Z" fill="%234aa546"/>
-  <path d="M30,80 L70,80" stroke="%233a8636" stroke-width="3"/>
-  <path d="M40,75 L60,75" stroke="%233a8636" stroke-width="3"/>
-  </svg>"/>
+  <image x="320" y="150" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%236cc368'/%3E%3Cpath d='M50,30 C60,10 70,40 90,35 C70,45 75,70 50,60 C25,70 30,45 10,35 C30,40 40,10 50,30 Z' fill='%234aa546'/%3E%3Cpath d='M30,80 L70,80' stroke='%233a8636' stroke-width='3'/%3E%3Cpath d='M40,75 L60,75' stroke='%233a8636' stroke-width='3'/%3E%3C/svg%3E"/>
   <text x="260" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#fff">芳香调</text>
   
   <!-- 绿叶调 -->
   <path d="M400,400 L400,120 A300,300 0 0,1 560,230 Z" fill="#82cc84"/>
-  <image x="480" y="150" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2382cc84'/%3E%3Cpath d="M50,20 L30,80 L50,70 L50,80 L70,80 Z" fill="%235ab557"/>
-  <path d="M50,20 L20,60 L50,50 L50,60 L80,60 Z" fill="%235ab557"/>
-  <path d="M50,20 L40,90 L50,80 L50,90 L60,90 Z" fill="%235ab557"/>
-  </svg>"/>
+  <image x="480" y="150" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2382cc84'/%3E%3Cpath d='M50,20 L30,80 L50,70 L50,80 L70,80 Z' fill='%235ab557'/%3E%3Cpath d='M50,20 L20,60 L50,50 L50,60 L80,60 Z' fill='%235ab557'/%3E%3Cpath d='M50,20 L40,90 L50,80 L50,90 L60,90 Z' fill='%235ab557'/%3E%3C/svg%3E"/>
   <text x="540" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">绿叶调</text>
   
   <!-- 水生调 -->
   <path d="M400,400 L560,230 A300,300 0 0,1 520,190 Z" fill="#87ceeb"/>
-  <image x="450" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2387ceeb'/%3E%3Cpath d="M20,70 Q50,50 80,70" fill="none" stroke="%234da6ff" stroke-width="3"/>
-  <path d="M25,80 Q50,60 75,80" fill="none" stroke="%234da6ff" stroke-width="3"/>
-  <path d="M15,60 Q45,40 75,60" fill="none" stroke="%234da6ff" stroke-width="3"/>
-  </svg>"/>
+  <image x="450" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2387ceeb'/%3E%3Cpath d='M20,70 Q50,50 80,70' fill='none' stroke='%234da6ff' stroke-width='3'/%3E%3Cpath d='M25,80 Q50,60 75,80' fill='none' stroke='%234da6ff' stroke-width='3'/%3E%3Cpath d='M15,60 Q45,40 75,60' fill='none' stroke='%234da6ff' stroke-width='3'/%3E%3C/svg%3E"/>
   <text x="540" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">水生调</text>
   
   <!-- 柑橘调 -->
   <path d="M400,400 L190,400 A300,300 0 0,1 240,230 Z" fill="#ffa07a"/>
-  <image x="220" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ffa07a'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ff7f50' stroke='%23cd5c5c' stroke-width='2'/%3E%3Cpath d="M50,20 L50,80 M20,50 L80,50 M30,30 L70,70 M30,70 L70,30" stroke="%23cd5c5c" stroke-width="1"/>
-  </svg>"/>
+  <image x="220" y="240" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ffa07a'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ff7f50' stroke='%23cd5c5c' stroke-width='2'/%3E%3Cpath d='M50,20 L50,80 M20,50 L80,50 M30,30 L70,70 M30,70 L70,30' stroke='%23cd5c5c' stroke-width='1'/%3E%3C/svg%3E"/>
   <text x="200" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">柑橘调</text>
   
   <!-- 美食调 -->
   <path d="M400,400 L240,230 A300,300 0 0,1 300,290 Z" fill="#ffcc99"/>
-  <image x="250" y="260" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ffcc99'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%23ffb366' stroke='%23ff8c1a' stroke-width='2'/%3E%3Cpath d="M35,50 Q50,30 65,50" fill="none" stroke="%23ff8c1a" stroke-width="2"/>
-  <path d="M35,55 Q50,35 65,55" fill="none" stroke="%23ff8c1a" stroke-width="2"/>
-  </svg>"/>
+  <image x="250" y="260" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ffcc99'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%23ffb366' stroke='%23ff8c1a' stroke-width='2'/%3E%3Cpath d='M35,50 Q50,30 65,50' fill='none' stroke='%23ff8c1a' stroke-width='2'/%3E%3Cpath d='M35,55 Q50,35 65,55' fill='none' stroke='%23ff8c1a' stroke-width='2'/%3E%3C/svg%3E"/>
   <text x="230" y="230" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">美食调</text>
   
   <!-- 果香调 -->
   <path d="M400,400 L300,290 A300,300 0 0,1 370,220 Z" fill="#ff99cc"/>
-  <image x="320" y="230" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ff99cc'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ff66b2' stroke='%23cc338b' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%23333'/%3E%3Ccircle cx='60' cy='40' r='5' fill='%23333'/%3E%3Cpath d="M40,60 Q50,70 60,60" fill="none" stroke="%23333" stroke-width="2"/>
-  </svg>"/>
+  <image x="320" y="230" width="100" height="100" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ff99cc'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ff66b2' stroke='%23cc338b' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%23333'/%3E%3Ccircle cx='60' cy='40' r='5' fill='%23333'/%3E%3Cpath d='M40,60 Q50,70 60,60' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E"/>
   <text x="300" y="210" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">果香调</text>
   
   <!-- 外圈描述 -->
