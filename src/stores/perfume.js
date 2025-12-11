@@ -140,21 +140,66 @@ export const usePerfumeStore = defineStore('perfume', {
       return state.notes.top.length + state.notes.middle.length + state.notes.base.length
     },
     
-    // 计算价格
-    calculatePrice: (state) => {
+    // 详细价格计算（用于价格明细展示）
+    priceBreakdown: (state) => {
       // 基础价格：每种香料5元
-      let basePrice = state.totalNotesCount * 5
+      const basePrice = state.totalNotesCount * 5
       
       // 容量乘数
       const volumeMultiplier = state.volume ? 
         state.volumeOptions.find(v => v.value === state.volume)?.multiplier || 1 : 1
+      const volumePrice = basePrice * volumeMultiplier
+      
+      // 浓度系数
+      let concentrationMultiplier = 1
+      switch (state.concentration) {
+        case 'parfum':
+          concentrationMultiplier = 0.25
+          break
+        case 'edp':
+          concentrationMultiplier = 0.175
+          break
+        case 'edt':
+          concentrationMultiplier = 0.15
+          break
+        case 'edc':
+          concentrationMultiplier = 0.05
+          break
+        case 'fraiche':
+          concentrationMultiplier = 0.03
+          break
+      }
+      const concentrationPrice = volumePrice * concentrationMultiplier
       
       // 贺卡价格
       const cardPrice = state.greetingCard.need ? 
         (state.greetingCard.style === 'special' ? 10 : 5) : 0
       
-      // 计算总价
-      return basePrice * volumeMultiplier + cardPrice
+      // 小计
+      const subtotal = concentrationPrice + cardPrice
+      
+      // 运费
+      const shippingFee = subtotal < 50 ? 10 : 0
+      
+      // 最终价格
+      const finalPrice = Math.floor(subtotal + shippingFee)
+      
+      return {
+        basePrice,
+        volumeMultiplier,
+        volumePrice,
+        concentrationMultiplier,
+        concentrationPrice,
+        cardPrice,
+        subtotal,
+        shippingFee,
+        finalPrice
+      }
+    },
+    
+    // 计算最终价格
+    calculatePrice: (state) => {
+      return state.priceBreakdown.finalPrice
     }
   },
   
@@ -238,7 +283,7 @@ export const usePerfumeStore = defineStore('perfume', {
         greetingCard: this.greetingCard,
         orderInfo: this.orderInfo,
         totalPrice: this.calculatePrice,
-        status: '待发货'
+        status: '待接单' // 初始状态为待接单
       }
       
       // 从localStorage获取现有订单

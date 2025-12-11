@@ -18,23 +18,20 @@
             <div class="notes-combination">
               <div v-if="perfumeStore.notes.top.length > 0" class="note-group">
                 <strong>前调：</strong>
-                <span v-for="(note, index) in perfumeStore.notes.top" :key="note + '-top'" class="note-tag">
+                <span v-for="note in perfumeStore.notes.top" :key="note + '-top'" class="note-tag">
                   {{ note }}
-                  {{ index < perfumeStore.notes.top.length - 1 ? '、' : '' }}
                 </span>
               </div>
               <div v-if="perfumeStore.notes.middle.length > 0" class="note-group">
                 <strong>中调：</strong>
-                <span v-for="(note, index) in perfumeStore.notes.middle" :key="note + '-middle'" class="note-tag">
+                <span v-for="note in perfumeStore.notes.middle" :key="note + '-middle'" class="note-tag">
                   {{ note }}
-                  {{ index < perfumeStore.notes.middle.length - 1 ? '、' : '' }}
                 </span>
               </div>
               <div v-if="perfumeStore.notes.base.length > 0" class="note-group">
                 <strong>后调：</strong>
-                <span v-for="(note, index) in perfumeStore.notes.base" :key="note + '-base'" class="note-tag">
+                <span v-for="note in perfumeStore.notes.base" :key="note + '-base'" class="note-tag">
                   {{ note }}
-                  {{ index < perfumeStore.notes.base.length - 1 ? '、' : '' }}
                 </span>
               </div>
             </div>

@@ -61,7 +61,7 @@
         <!-- 香料选择区域 -->
         <div class="note-selection">
           <!-- 前调 -->
-          <div class="note-section">
+          <div class="note-section" v-show="activeNoteType === 'top'">
             <h3 class="note-section-title">前调</h3>
             <div class="note-buttons">
               <button 
@@ -85,7 +85,7 @@
                 v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-top'"
                 class="category-section"
-                v-show="true"
+                v-show="visibleCategories.value?.top?.[category] || visibleCategories.value?.top?.[category] === undefined"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
@@ -112,7 +112,7 @@
           </div>
           
           <!-- 中调 -->
-          <div class="note-section">
+          <div class="note-section" v-show="activeNoteType === 'middle'">
             <h3 class="note-section-title">中调</h3>
             <div class="note-buttons">
               <button 
@@ -136,7 +136,7 @@
                 v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-middle'"
                 class="category-section"
-                v-show="true"
+                v-show="visibleCategories.value?.middle?.[category] || visibleCategories.value?.middle?.[category] === undefined"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
@@ -163,7 +163,7 @@
           </div>
           
           <!-- 后调 -->
-          <div class="note-section">
+          <div class="note-section" v-show="activeNoteType === 'base'">
             <h3 class="note-section-title">后调</h3>
             <div class="note-buttons">
               <button 
@@ -187,7 +187,7 @@
                 v-for="category in Object.keys(perfumeStore.noteCategories || {})" 
                 :key="category + '-container-base'"
                 class="category-section"
-                v-show="true"
+                v-show="visibleCategories.value?.base?.[category] || visibleCategories.value?.base?.[category] === undefined"
               >
                 <h4 class="category-title" :style="{ color: perfumeStore.noteCategories[category].color }">{{ perfumeStore.noteCategories[category].name }}</h4>
                 <div class="notes-grid">
@@ -279,10 +279,10 @@
             >
               <div class="card-preview" :class="'card-' + style.id">
                 <!-- 贺卡预览 -->
-                <div v-if="style.id === 'rectangle'" class="rectangle-card"></div>
-                <div v-else-if="style.id === 'heart'" class="heart-card"></div>
-                <div v-else-if="style.id === 'circle'" class="circle-card"></div>
-                <div v-else-if="style.id === 'special'" class="special-card"></div>
+                <img v-if="style.id === 'rectangle'" src="@/assets/矩形贺卡.png" alt="矩形贺卡" class="card-image">
+                <img v-else-if="style.id === 'heart'" src="@/assets/心形贺卡.png" alt="心形贺卡" class="card-image">
+                <img v-else-if="style.id === 'circle'" src="@/assets/圆形贺卡.png" alt="圆形贺卡" class="card-image">
+                <img v-else-if="style.id === 'special'" src="@/assets/高级贺卡.png" alt="高级贺卡" class="card-image">
               </div>
               <div class="card-style-name">{{ style.name }}</div>
               <div class="card-price">+¥{{ style.price }}</div>
@@ -323,7 +323,37 @@
     
     <!-- 价格预览 -->
     <div class="price-preview">
-      <p>预估价格: <strong>¥{{ perfumeStore.calculatePrice }}</strong></p>
+      <h3>价格明细</h3>
+      <div class="price-breakdown">
+        <div class="price-item">
+          <span class="price-label">基础香料价格</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.basePrice }}</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">容量系数 (×{{ perfumeStore.priceBreakdown.volumeMultiplier }})</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.volumePrice }}</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">浓度系数 (×{{ perfumeStore.priceBreakdown.concentrationMultiplier }})</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.concentrationPrice }}</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">贺卡价格</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.cardPrice }}</span>
+        </div>
+        <div class="price-item subtotal">
+          <span class="price-label">小计</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.subtotal }}</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">运费</span>
+          <span class="price-value">¥{{ perfumeStore.priceBreakdown.shippingFee }}</span>
+        </div>
+        <div class="price-item total">
+          <span class="price-label">预估总价</span>
+          <span class="price-value">¥{{ perfumeStore.calculatePrice }}</span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -352,14 +382,13 @@ const steps = [
 
 // 香料类型
 const noteTypes = [
-  { key: 'all', label: '全部' },
   { key: 'top', label: '前调' },
   { key: 'middle', label: '中调' },
   { key: 'base', label: '后调' }
 ]
 
 // 当前激活的香料类型
-const activeNoteType = ref('all')
+const activeNoteType = ref('top')
 
 // 显示的香调类别 - 确保包含top、middle和base三个调
 const visibleCategories = ref({
@@ -1022,53 +1051,11 @@ onMounted(() => {
   height: 80px;
 }
 
-.rectangle-card {
-  width: 60px;
-  height: 80px;
-  background-color: #ff6b9d;
+.card-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   border-radius: 5px;
-}
-
-.heart-card {
-  width: 60px;
-  height: 60px;
-  background-color: #ff4757;
-  transform: rotate(45deg);
-  position: relative;
-}
-
-.heart-card::before,
-.heart-card::after {
-  content: '';
-  width: 60px;
-  height: 60px;
-  background-color: #ff4757;
-  border-radius: 50%;
-  position: absolute;
-}
-
-.heart-card::before {
-  top: -30px;
-  left: 0;
-}
-
-.heart-card::after {
-  top: 0;
-  left: -30px;
-}
-
-.circle-card {
-  width: 60px;
-  height: 60px;
-  background-color: #00cec9;
-  border-radius: 50%;
-}
-
-.special-card {
-  width: 70px;
-  height: 70px;
-  background-color: #55efc4;
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
 .card-style-name {
@@ -1146,14 +1133,67 @@ onMounted(() => {
 
 /* 价格预览 */
 .price-preview {
-  text-align: center;
   margin-top: 30px;
   padding: 20px;
   background-color: #f8f0ff;
   border-radius: 10px;
 }
 
-.price-preview strong {
+.price-preview h3 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #6a11cb;
+}
+
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.price-item:last-child {
+  border-bottom: none;
+}
+
+.price-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.price-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.price-item.subtotal {
+  font-weight: bold;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.price-item.total {
+  font-weight: bold;
+  padding-top: 15px;
+  border-top: 2px solid #6a11cb;
+}
+
+.price-item.total .price-label {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.price-item.total .price-value {
   font-size: 1.5rem;
   color: #6a11cb;
 }

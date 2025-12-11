@@ -213,6 +213,29 @@
               </div>
             </div>
           </div>
+          
+          <div class="order-detail-section">
+            <h3>订单进度</h3>
+            <div class="order-progress">
+              <div 
+                v-for="(step, index) in orderProgressSteps" 
+                :key="step.status"
+                class="progress-step"
+                :class="{
+                  'step-active': isStepActive(step.status),
+                  'step-completed': isStepCompleted(step.status)
+                }"
+              >
+                <div class="step-number">{{ index + 1 }}</div>
+                <div class="step-content">
+                  <div class="step-text" v-if="isStepCompleted(step.status) || isStepActive(step.status)">
+                    {{ isStepCompleted(step.status) ? step.completedText : step.currentText }}
+                  </div>
+                  <div class="step-status">{{ step.status }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -261,10 +284,16 @@ function getCardStyleName(styleId) {
 // 获取状态样式类
 function getStatusClass(status) {
   switch (status) {
+    case '待接单':
+      return 'status-waiting'
+    case '待调香':
+      return 'status-preparing'
     case '待发货':
       return 'status-pending'
-    case '已发货':
-      return 'status-shipped'
+    case '待收货':
+      return 'status-shipping'
+    case '待评价':
+      return 'status-to-review'
     case '已完成':
       return 'status-completed'
     case '已取消':
@@ -272,6 +301,61 @@ function getStatusClass(status) {
     default:
       return ''
   }
+}
+
+// 订单进度步骤
+const orderProgressSteps = [
+  { 
+    status: '待接单', 
+    text: '等待商家接单',
+    completedText: '已接单~',
+    currentText: '商家正在处理您的订单~'
+  },
+  { 
+    status: '待调香', 
+    text: '正在调配香水',
+    completedText: '大师已完成调香~',
+    currentText: '调香师正在精心调配您的香水~'
+  },
+  { 
+    status: '待发货', 
+    text: '等待商家发货',
+    completedText: '商品已打包完成~',
+    currentText: '正在打包中~'
+  },
+  { 
+    status: '待收货', 
+    text: '商品正在配送',
+    completedText: '商品已送达~',
+    currentText: '快递小哥正在配送中~'
+  },
+  { 
+    status: '待评价', 
+    text: '等待用户评价',
+    completedText: '感谢您的评价~',
+    currentText: '期待您的评价~'
+  },
+  { 
+    status: '已完成', 
+    text: '订单已完成',
+    completedText: '订单已圆满完成~',
+    currentText: '订单已圆满完成~'
+  }
+]
+
+// 判断步骤是否激活
+function isStepActive(status) {
+  return selectedOrder.value && selectedOrder.value.status === status
+}
+
+// 判断步骤是否已完成
+function isStepCompleted(status) {
+  if (!selectedOrder.value) return false
+  
+  const currentIndex = orderProgressSteps.findIndex(step => step.status === selectedOrder.value.status)
+  const stepIndex = orderProgressSteps.findIndex(step => step.status === status)
+  
+  return stepIndex < currentIndex
 }
 
 // 显示订单详情
@@ -443,14 +527,29 @@ onMounted(() => {
   font-size: 0.9rem;
 }
 
+.status-waiting {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.status-preparing {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
 .status-pending {
   background-color: #fff3cd;
   color: #856404;
 }
 
-.status-shipped {
+.status-shipping {
   background-color: #cce5ff;
   color: #004085;
+}
+
+.status-to-review {
+  background-color: #fff3cd;
+  color: #856404;
 }
 
 .status-completed {
@@ -461,6 +560,87 @@ onMounted(() => {
 .status-cancelled {
   background-color: #f8d7da;
   color: #721c24;
+}
+
+/* 订单进度样式 */
+.order-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #dee2e6;
+  color: #495057;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step-text {
+  color: #6c757d;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.step-status {
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+/* 进度步骤状态 */
+.step-completed {
+  background-color: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+
+.step-completed .step-number {
+  background-color: #4caf50;
+  color: white;
+}
+
+.step-completed .step-text {
+  color: #2e7d32;
+}
+
+.step-active {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+}
+
+.step-active .step-number {
+  background-color: #2196f3;
+  color: white;
+}
+
+.step-active .step-text {
+  color: #1565c0;
 }
 
 .order-price {
