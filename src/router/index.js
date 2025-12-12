@@ -20,6 +20,26 @@ const router = createRouter({
       component: () => import('../views/CustomizeView.vue'),
     },
     {
+      path: '/steps',
+      name: 'steps',
+      component: () => import('../views/StepView.vue'),
+    },
+    {
+      path: '/fragrance',
+      name: 'fragrance',
+      component: () => import('../views/FragranceView.vue'),
+    },
+    {
+      path: '/fragrance/:name',
+      name: 'fragranceDetail',
+      component: () => import('../views/FragranceDetailView.vue'),
+    },
+    {
+      path: '/reviews',
+      name: 'reviews',
+      component: () => import('../views/ReviewsView.vue'),
+    },
+    {
       path: '/register',
       name: 'register',
       component: () => import('../views/RegisterView.vue'),
@@ -33,6 +53,12 @@ const router = createRouter({
       path: '/orders',
       name: 'orders',
       component: () => import('../views/OrdersView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/profile',
+      name: 'profile',
+      component: () => import('../views/ProfileView.vue'),
       meta: { requiresAuth: true }
     },
     {

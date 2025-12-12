@@ -1,7 +1,6 @@
 <script setup>
 import { onMounted } from 'vue'
 import { useAuthStore } from '../stores/auth'
-import Header from '../components/Header.vue'
 import Banner from '../components/Banner.vue'
 import Feature from '../components/Feature.vue'
 import Footer from '../components/Footer.vue'
@@ -16,7 +15,6 @@ onMounted(() => {
 
 <template>
   <div class="home-container">
-    <Header />
     <Banner />
     <Feature />
     <Footer />

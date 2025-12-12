@@ -1,11 +1,12 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
 const router = useRouter()
 const authStore = useAuthStore()
 const isScrolled = ref(false)
+const isUserMenuOpen = ref(false)
 
 // 监听滚动事件，实现导航栏样式变化
 function handleScroll() {
@@ -20,6 +21,23 @@ function startCustomization() {
 // 登出用户
 function logout() {
   authStore.logout()
+  isUserMenuOpen.value = false
+}
+
+// 切换用户菜单
+function toggleUserMenu() {
+  isUserMenuOpen.value = !isUserMenuOpen.value
+}
+
+// 关闭用户菜单
+function closeUserMenu() {
+  isUserMenuOpen.value = false
+}
+
+// 导航到个人中心
+function goToProfile() {
+  router.push('/profile')
+  closeUserMenu()
 }
 
 // 生命周期钩子
@@ -36,14 +54,38 @@ onUnmounted(() => {
   <nav class="navbar" :class="{ 'scrolled': isScrolled }">
     <div class="container">
       <div class="logo">
-        <router-link to="/">香氛定制</router-link>
+        <router-link to="/">听雨</router-link>
       </div>
       <div class="nav-links">
         <router-link to="/" class="nav-link">首页</router-link>
         <router-link to="/customize" class="nav-link">开始定制</router-link>
+        <router-link to="/steps" class="nav-link">定制步骤</router-link>
+        <router-link to="/fragrance" class="nav-link">香调分类</router-link>
+        <router-link to="/reviews" class="nav-link">客户评价</router-link>
+        <router-link to="/about" class="nav-link">关于我们</router-link>
         <template v-if="authStore.isAuthenticated">
           <router-link to="/orders" class="nav-link">我的订单</router-link>
-          <button class="nav-link logout-btn" @click="logout">登出</button>
+          
+          <!-- 用户菜单 -->
+          <div class="user-menu-container">
+            <div class="user-info" @click="toggleUserMenu">
+              <div class="user-avatar" :style="{ backgroundImage: authStore.user.avatar ? `url(${authStore.user.avatar})` : 'none' }">
+                <span v-if="!authStore.user.avatar">{{ authStore.user.username.charAt(0).toUpperCase() }}</span>
+              </div>
+              <span class="username">{{ authStore.user.username }}</span>
+              <span class="vip-badge" v-if="authStore.user.isVip">VIP</span>
+            </div>
+            
+            <!-- 下拉菜单 -->
+            <div class="dropdown-menu" v-if="isUserMenuOpen">
+              <button class="dropdown-item" @click="goToProfile">
+                <i class="icon-user"></i> 个人中心
+              </button>
+              <button class="dropdown-item" @click="logout">
+                <i class="icon-logout"></i> 登出
+              </button>
+            </div>
+          </div>
         </template>
         <template v-else>
           <router-link to="/login" class="nav-link">登录</router-link>
@@ -130,6 +172,86 @@ onUnmounted(() => {
 }
 
 .logout-btn:hover {
+  color: #6a11cb;
+}
+
+/* 用户菜单样式 */
+.user-menu-container {
+  position: relative;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease;
+}
+
+.user-info:hover {
+  background-color: rgba(106, 17, 203, 0.1);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #6a11cb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background-size: cover;
+  background-position: center;
+}
+
+.username {
+  color: #333;
+  font-weight: 500;
+}
+
+.vip-badge {
+  background-color: #ffd700;
+  color: #333;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 10px 0;
+  min-width: 180px;
+  z-index: 101;
+  margin-top: 5px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(106, 17, 203, 0.1);
   color: #6a11cb;
 }
 
