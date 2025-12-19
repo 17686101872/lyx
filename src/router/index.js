@@ -15,6 +15,11 @@ const router = createRouter({
       component: () => import('../views/AboutView.vue'),
     },
     {
+      path: '/ai-assistant',
+      name: 'aiAssistant',
+      component: () => import('../views/AICreativeAssistantView.vue'),
+    },
+    {
       path: '/customize',
       name: 'customize',
       component: () => import('../views/CustomizeView.vue'),

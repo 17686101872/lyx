@@ -40,6 +40,12 @@ function goToProfile() {
   closeUserMenu()
 }
 
+// 导航到我的订单
+function goToOrders() {
+  router.push('/orders')
+  closeUserMenu()
+}
+
 // 生命周期钩子
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
@@ -59,13 +65,12 @@ onUnmounted(() => {
       <div class="nav-links">
         <router-link to="/" class="nav-link">首页</router-link>
         <router-link to="/customize" class="nav-link">开始定制</router-link>
+        <router-link to="/ai-assistant" class="nav-link">AI创意助手</router-link>
         <router-link to="/steps" class="nav-link">定制步骤</router-link>
         <router-link to="/fragrance" class="nav-link">香调分类</router-link>
         <router-link to="/reviews" class="nav-link">客户评价</router-link>
         <router-link to="/about" class="nav-link">关于我们</router-link>
         <template v-if="authStore.isAuthenticated">
-          <router-link to="/orders" class="nav-link">我的订单</router-link>
-          
           <!-- 用户菜单 -->
           <div class="user-menu-container">
             <div class="user-info" @click="toggleUserMenu">
@@ -80,6 +85,9 @@ onUnmounted(() => {
             <div class="dropdown-menu" v-if="isUserMenuOpen">
               <button class="dropdown-item" @click="goToProfile">
                 <i class="icon-user"></i> 个人中心
+              </button>
+              <button class="dropdown-item" @click="goToOrders">
+                <i class="icon-list"></i> 我的订单
               </button>
               <button class="dropdown-item" @click="logout">
                 <i class="icon-logout"></i> 登出

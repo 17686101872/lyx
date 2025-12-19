@@ -10,7 +10,6 @@
         :to="{ name: 'fragranceDetail', params: { name: fragrance.name } }"
         class="fragrance-btn"
       >
-        <span class="btn-icon">{{ fragrance.icon }}</span>
         {{ fragrance.name }}
       </router-link>
     </div>
@@ -19,7 +18,6 @@
     <div class="fragrance-categories">
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌸</div>
           <h2>花香调</h2>
         </div>
         <p>以各种花卉为主要成分，清新、优雅、浪漫的香气</p>
@@ -27,7 +25,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌿</div>
           <h2>绿叶调</h2>
         </div>
         <p>清新自然的植物绿叶香气，带来活力和生机感</p>
@@ -35,7 +32,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🍊</div>
           <h2>柑橘调</h2>
         </div>
         <p>以柑橘类水果为主要成分，清新、明快、充满活力</p>
@@ -43,7 +39,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌲</div>
           <h2>木质调</h2>
         </div>
         <p>温暖、稳重、持久的木质香气，展现成熟魅力</p>
@@ -51,7 +46,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌼</div>
           <h2>东方调</h2>
         </div>
         <p>神秘、浓郁、温暖的香气，具有异国情调</p>
@@ -59,7 +53,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">💧</div>
           <h2>水生调</h2>
         </div>
         <p>清新、纯净、通透的水感香气，仿佛置身于海洋</p>
@@ -67,7 +60,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🍎</div>
           <h2>果香调</h2>
         </div>
         <p>以各种水果为主要成分，甜美、活泼、充满青春活力</p>
@@ -75,7 +67,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🐄</div>
           <h2>皮革调</h2>
         </div>
         <p>成熟、阳刚、具有男子气概的皮革香气</p>
@@ -83,7 +74,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌿</div>
           <h2>芳香调</h2>
         </div>
         <p>清新、草本、带有薄荷或香草气息的香气</p>
@@ -91,7 +81,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌹</div>
           <h2>西普调</h2>
         </div>
         <p>复杂、优雅、带有苔藓和橡树苔气息的香气</p>
@@ -99,7 +88,6 @@
       </div>
       <div class="category-item">
         <div class="category-header">
-          <div class="category-icon">🌿</div>
           <h2>馥奇调</h2>
         </div>
         <p>清新、草本、带有柑橘和木质气息的香气</p>
@@ -163,7 +151,7 @@ h1 {
 .fragrance-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   padding: 12px 20px;
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -182,10 +170,6 @@ h1 {
   color: white;
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
-}
-
-.btn-icon {
-  font-size: 1.3rem;
 }
 
 /* 香调分类详情 */
@@ -213,12 +197,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   margin-bottom: 15px;
-}
-
-.category-icon {
-  font-size: 3rem;
 }
 
 .category-item h2 {
