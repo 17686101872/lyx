@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import perfumeGroupsImg from '../assets/香调分类图.PNG'
+import ProductSection from './ProductSection.vue'
 
 const router = useRouter()
 const currentTestimonial = ref(0)
@@ -136,6 +137,9 @@ function prevTestimonial() {
         </div>
       </div>
     </section>
+    
+    <!-- 香水商城 -->
+    <ProductSection />
     
     <!-- 客户评价 -->
     <section class="testimonials">

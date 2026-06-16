@@ -64,13 +64,8 @@ const error = computed(() => authStore.error)
 async function handleLogin() {
   const success = await authStore.login(email.value, password.value)
   if (success) {
-    // 检查是否有未完成的定制
-    const pendingCustomization = localStorage.getItem('pendingCustomization')
-    if (pendingCustomization) {
-      router.push('/customize')
-    } else {
-      router.push('/')
-    }
+    // 强制刷新页面确保用户状态正确显示
+    window.location.href = '/'
   }
 }
 </script>

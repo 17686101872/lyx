@@ -102,7 +102,8 @@ async function handleRegister() {
   
   const success = await authStore.register(username.value, email.value, password.value)
   if (success) {
-    router.push('/')
+    // 强制刷新页面确保用户状态正确显示
+    window.location.href = '/'
   }
 }
 </script>

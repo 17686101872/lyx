@@ -1,5 +1,36 @@
 import { defineStore } from 'pinia'
 
+// 使用 fetch API 代替 axios，避免配置问题
+const api = {
+  async post(url, data) {
+    console.log('=== API 请求 ===')
+    console.log('URL:', '/api' + url)
+    console.log('数据:', data)
+    
+    const response = await fetch('/api' + url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify(data)
+    })
+    
+    console.log('响应状态:', response.status)
+    const responseText = await response.text()
+    console.log('响应文本:', responseText)
+    
+    try {
+      const jsonData = JSON.parse(responseText)
+      console.log('解析后的JSON:', jsonData)
+      return jsonData
+    } catch (e) {
+      console.error('JSON解析失败:', e)
+      throw new Error('响应不是有效的JSON格式')
+    }
+  }
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null,
@@ -15,12 +46,18 @@ export const useAuthStore = defineStore('auth', {
     // 初始化用户状态
     initAuth() {
       const userJson = localStorage.getItem('user')
+      console.log('=== initAuth ===')
+      console.log('localStorage user:', userJson)
       if (userJson) {
         try {
           this.user = JSON.parse(userJson)
+          console.log('用户状态初始化成功:', this.user)
         } catch (e) {
+          console.error('解析用户数据失败:', e)
           localStorage.removeItem('user')
         }
+      } else {
+        console.log('localStorage 中没有用户数据')
       }
     },
     
@@ -30,49 +67,72 @@ export const useAuthStore = defineStore('auth', {
       this.error = null
       
       try {
-        // 模拟API调用延迟
-        await new Promise(resolve => setTimeout(resolve, 500))
+        console.log('=== 开始注册 ===')
+        // 调用后端注册接口
+        const registerFetch = await fetch('/api/user/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          credentials: 'include',
+          body: JSON.stringify({
+            userAccount: username,
+            userName: username,
+            userPassword: password,
+            checkPassword: password
+          })
+        })
         
-        // 检查用户是否已存在
-        const users = JSON.parse(localStorage.getItem('users') || '[]')
-        const existingUser = users.find(user => user.email === email)
+        const responseText = await registerFetch.text()
+        console.log('注册接口响应:', responseText)
+        const response = JSON.parse(responseText)
         
-        if (existingUser) {
-          throw new Error('该邮箱已被注册')
+        if (response.code !== 0) {
+          throw new Error(response.message || '注册失败')
         }
         
-        // 创建新用户
-        const newUser = {
-          id: Date.now().toString(),
-          username,
-          email,
-          password, // 实际应用中应该加密存储
-          avatar: '',
-          bio: '',
-          birthday: '',
-          gender: '',
-          zodiac: '',
-          isVip: false,
-          vipType: '', // 'monthly' 或 'yearly'
-          vipExpires: null,
-          joinDate: new Date().toISOString()
+        // 注册成功后自动登录
+        const loginFetch = await fetch('/api/user/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          credentials: 'include',
+          body: JSON.stringify({
+            userAccount: username,
+            userPassword: password
+          })
+        })
+        
+        const loginText = await loginFetch.text()
+        console.log('登录接口响应:', loginText)
+        const loginResponse = JSON.parse(loginText)
+        
+        if (loginResponse.code !== 0) {
+          throw new Error(loginResponse.message || '登录失败')
         }
         
-        // 保存用户到localStorage
-        users.push(newUser)
-        localStorage.setItem('users', JSON.stringify(users))
+        // 用户数据直接在 response.data 中
+        const backendUser = loginResponse.data
+        console.log('后端用户数据:', backendUser)
         
-        // 自动登录新用户
         this.user = {
-          id: newUser.id,
-          username: newUser.username,
-          email: newUser.email
+          id: backendUser.id,
+          username: backendUser.userName,
+          email: email,
+          avatar: backendUser.userAvatar || '',
+          bio: backendUser.userProfile || '',
+          isVip: backendUser.isVip || false,
+          vipType: backendUser.vipType || '',
+          vipExpires: backendUser.vipExpireTime || null
         }
         localStorage.setItem('user', JSON.stringify(this.user))
+        console.log('用户数据已保存到localStorage')
         
         return true
       } catch (error) {
-        this.error = error.message
+        console.error('注册失败:', error)
+        this.error = error.message || '注册失败'
         return false
       } finally {
         this.isLoading = false
@@ -85,37 +145,69 @@ export const useAuthStore = defineStore('auth', {
       this.error = null
       
       try {
-        // 模拟API调用延迟
-        await new Promise(resolve => setTimeout(resolve, 500))
+        console.log('=== 开始登录 ===')
+        console.log('账号:', email)
+        console.log('密码:', password)
         
-        // 从localStorage获取用户
-        const users = JSON.parse(localStorage.getItem('users') || '[]')
-        const user = users.find(user => user.email === email && user.password === password)
+        // 直接使用fetch调用后端接口
+        const fetchResponse = await fetch('/api/user/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          credentials: 'include',
+          body: JSON.stringify({
+            userAccount: email,
+            userPassword: password
+          })
+        })
         
-        if (!user) {
-          throw new Error('邮箱或密码错误')
+        console.log('HTTP状态码:', fetchResponse.status)
+        const responseText = await fetchResponse.text()
+        console.log('原始响应文本:', responseText)
+        
+        const response = JSON.parse(responseText)
+        console.log('解析后的响应:', response)
+        console.log('response.code:', response.code)
+        console.log('response.data:', response.data)
+        
+        // 后端返回结构: { code, data, message }
+        if (!response) {
+          throw new Error('响应为空')
         }
         
-        // 保存用户信息（不包含密码）
+        // 检查状态码
+        if (response.code !== 0) {
+          throw new Error(response.message || '登录失败')
+        }
+        
+        // 用户数据直接在 response.data 中
+        const backendUser = response.data
+        console.log('backendUser:', backendUser)
+        
+        if (!backendUser || !backendUser.id) {
+          throw new Error('未获取到用户信息')
+        }
+        
         this.user = {
-          id: user.id,
-          username: user.username,
-          email: user.email,
-          avatar: user.avatar || '',
-          bio: user.bio || '',
-          birthday: user.birthday || '',
-          gender: user.gender || '',
-          zodiac: user.zodiac || '',
-          isVip: user.isVip || false,
-          vipType: user.vipType || '',
-          vipExpires: user.vipExpires || null,
-          joinDate: user.joinDate || new Date().toISOString()
+          id: backendUser.id,
+          username: backendUser.userName,
+          email: email,
+          avatar: backendUser.userAvatar || '',
+          bio: backendUser.userProfile || '',
+          isVip: backendUser.isVip || false,
+          vipType: backendUser.vipType || '',
+          vipExpires: backendUser.vipExpireTime || null
         }
+        
+        console.log('用户数据已保存:', this.user)
         localStorage.setItem('user', JSON.stringify(this.user))
+        console.log('localStorage 已更新')
         
         return true
       } catch (error) {
-        this.error = error.message
+        console.error('登录失败:', error)
+        this.error = error.message || '登录失败'
         return false
       } finally {
         this.isLoading = false
@@ -123,7 +215,12 @@ export const useAuthStore = defineStore('auth', {
     },
     
     // 登出用户
-    logout() {
+    async logout() {
+      try {
+        await api.post('/user/logout')
+      } catch (error) {
+        console.error('登出失败:', error)
+      }
       this.user = null
       localStorage.removeItem('user')
     },

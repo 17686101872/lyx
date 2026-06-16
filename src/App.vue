@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router'
 import { onMounted } from 'vue'
 import Header from './components/Header.vue'
+import { useAuthStore } from './stores/auth'
 
 // 确保始终使用亮色模式
 onMounted(() => {
@@ -9,6 +10,10 @@ onMounted(() => {
   document.documentElement.classList.remove('dark')
   // 清除本地存储的暗色模式设置
   localStorage.removeItem('darkMode')
+  
+  // 初始化用户认证状态
+  const authStore = useAuthStore()
+  authStore.initAuth()
 })
 </script>
 
