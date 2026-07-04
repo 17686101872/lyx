@@ -1,13 +1,13 @@
 import { defineStore } from 'pinia'
 
-// 使用 fetch API 代替 axios，避免配置问题
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
 const api = {
   async post(url, data) {
     console.log('=== API 请求 ===')
-    console.log('URL:', '/api' + url)
+    console.log('URL:', API_BASE_URL + url)
     console.log('数据:', data)
     
-    const response = await fetch('/api' + url, {
+    const response = await fetch(API_BASE_URL + url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -69,7 +69,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         console.log('=== 开始注册 ===')
         // 调用后端注册接口
-        const registerFetch = await fetch('/api/user/register', {
+        const registerFetch = await fetch(API_BASE_URL + '/user/register', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -92,7 +92,7 @@ export const useAuthStore = defineStore('auth', {
         }
         
         // 注册成功后自动登录
-        const loginFetch = await fetch('/api/user/login', {
+        const loginFetch = await fetch(API_BASE_URL + '/user/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -150,7 +150,7 @@ export const useAuthStore = defineStore('auth', {
         console.log('密码:', password)
         
         // 直接使用fetch调用后端接口
-        const fetchResponse = await fetch('/api/user/login', {
+        const fetchResponse = await fetch(API_BASE_URL + '/user/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
